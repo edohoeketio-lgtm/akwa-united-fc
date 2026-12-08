@@ -1,0 +1,197 @@
+@import "tailwindcss";
+
+:root {
+  --au-font-display: 'Barlow Condensed', 'Arial Narrow', Helvetica, Arial, sans-serif;
+  --au-font-body: 'Inter', Helvetica, Arial, sans-serif;
+  --au-black: #000000;
+  --au-white: #FFFFFF;
+  --au-orange: #FF6900;
+  --au-orange-dark: #E05A00;
+  --au-surface: #F2F2F2;
+  --au-surface-alt: #F5F5F5;
+  --au-border: #D1D1D1;
+  --au-muted: #6D6D6D;
+  --au-promo-red: #B91C1C;
+}
+
+body {
+  font-family: var(--au-font-body);
+  background-color: var(--au-white);
+  color: var(--au-black);
+  overflow-x: hidden;
+}
+
+/* Signature Venezia-style condensed display typography adapted for Akwa United */
+.font-display {
+  font-family: var(--au-font-display);
+}
+
+.d3-ty-uber-1 {
+  font-family: var(--au-font-display);
+  font-size: 66px;
+  font-weight: 800;
+  line-height: 1.02;
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+}
+@media (min-width: 1024px) {
+  .d3-ty-uber-1 {
+    font-size: 96px;
+  }
+}
+
+.d3-ty-uber-2 {
+  font-family: var(--au-font-display);
+  font-size: 3.5rem;
+  font-weight: 700;
+  line-height: 1;
+  text-transform: uppercase;
+}
+@media (min-width: 1024px) {
+  .d3-ty-uber-2 {
+    font-size: 5.375rem;
+  }
+}
+
+.d3-ty-uber-3 {
+  font-family: var(--au-font-display);
+  font-size: 2.875rem;
+  font-weight: 700;
+  line-height: 1;
+  text-transform: uppercase;
+}
+@media (min-width: 1024px) {
+  .d3-ty-uber-3 {
+    font-size: 4.75rem;
+  }
+}
+
+.d3-ty-h3-uppercase {
+  font-family: var(--au-font-display);
+  font-size: 1.35rem;
+  font-weight: 700;
+  line-height: 1;
+  text-transform: uppercase;
+}
+@media (min-width: 1024px) {
+  .d3-ty-h3-uppercase {
+    font-size: 2rem;
+  }
+}
+
+.d3-ty-subtitle-2 {
+  font-family: var(--au-font-body);
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+@media (min-width: 1024px) {
+  .d3-ty-subtitle-2 {
+    font-size: 1.2rem;
+  }
+}
+
+.d3-ty-subtitle-3-uppercase {
+  font-family: var(--au-font-display);
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.25;
+  text-transform: uppercase;
+}
+@media (min-width: 1024px) {
+  .d3-ty-subtitle-3-uppercase {
+    font-size: 1.25rem;
+  }
+}
+
+.d3-ty-nav {
+  font-family: var(--au-font-display);
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+@media (min-width: 1024px) {
+  .d3-ty-nav {
+    font-size: 1.125rem;
+  }
+}
+
+.d3-ty-nav-sm {
+  font-family: var(--au-font-display);
+  font-size: 0.875rem;
+  font-weight: 700;
+  line-height: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+/* Signature 50/50 split bottom border (Akwa United Promise Orange + Stark White) */
+.au-split-border {
+  border-bottom: 4px solid transparent;
+  border-image: linear-gradient(to right, #FF6900 50%, #FFFFFF 50%) 1;
+}
+
+.au-split-border-thin {
+  border-bottom: 2px solid transparent;
+  border-image: linear-gradient(to right, #FF6900 50%, #FFFFFF 50%) 1;
+}
+
+/* Signature power-4 2000ms zoom */
+.ease-power-4 {
+  transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.duration-2000 {
+  transition-duration: 2000ms;
+}
+
+/* Footer link underline wipe */
+.au-footer-link {
+  position: relative;
+  display: inline-block;
+}
+.au-footer-link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 100%;
+  height: 2px;
+  background-color: #FFFFFF;
+  transform-origin: right;
+  transform: scaleX(0);
+  transition: transform 300ms ease;
+}
+.au-footer-link:hover::after {
+  transform-origin: left;
+  transform: scaleX(1);
+}
+
+/* Outlined rotated jersey number on squad cards */
+.jersey-number-outline {
+  font-family: var(--au-font-display);
+  font-weight: 800;
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(0, 0, 0, 0.22);
+}
+
+/* Hide scrollbars cleanly on horizontal carousels */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Sold out diagonal strikethrough on size tiles */
+.size-sold-out {
+  background-image: linear-gradient(
+    to top left,
+    transparent calc(50% - 1px),
+    #b0b0b0 calc(50%),
+    transparent calc(50% + 1px)
+  );
+}
