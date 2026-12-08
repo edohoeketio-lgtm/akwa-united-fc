@@ -12,34 +12,28 @@ export function ClubHeader() {
   const drawerSections = [
     {
       label: 'TEAMS',
+      active: true,
       links: [
-        { name: "Men's First Team", to: '/teams/men/squad' },
-        { name: 'Akwa United Youth', to: '/teams/men/squad' },
-        { name: 'Technical Staff', to: '/teams/men/squad' },
+        { name: "Men's First Team Squad", to: '/teams/men/squad' },
+        { name: 'Calendar and Results', to: '/teams/men/schedule' },
+        { name: 'Standings (NNL)', to: '/teams/men/standing' },
+        { name: 'Season 25/26', to: '/teams/men/season2025' },
       ],
     },
     {
       label: 'TICKETS',
-      links: [
-        { name: 'Nest of Champions Matchdays', to: '/' },
-        { name: 'Season Pass 26/27', to: '/' },
-        { name: 'VIP Hospitality', to: '/' },
-      ],
+      active: false,
+      links: [],
     },
     {
       label: 'CLUB',
-      links: [
-        { name: 'History & 2021 Title', to: '/' },
-        { name: 'Godswill Akpabio Stadium', to: '/' },
-        { name: 'Partners & Sponsors', to: '/' },
-      ],
+      active: false,
+      links: [],
     },
     {
       label: 'UYO & CULTURE',
-      links: [
-        { name: 'Land of Promise', to: '/' },
-        { name: 'Diaspora Hub', to: '/shop' },
-      ],
+      active: false,
+      links: [],
     },
   ];
 
@@ -177,29 +171,47 @@ export function ClubHeader() {
 
               {drawerSections.map((sec) => (
                 <div key={sec.label} className="border-t border-white/10 pt-4">
-                  <button
-                    onClick={() => setOpenSection(openSection === sec.label ? '' : sec.label)}
-                    className="flex w-full items-center justify-between font-display text-2xl font-bold uppercase text-white hover:text-[#FF6900] cursor-pointer"
-                  >
-                    <span>{sec.label}</span>
-                    <ChevronDown
-                      className={`h-5 w-5 transition-transform duration-200 ${
-                        openSection === sec.label ? 'rotate-180 text-[#FF6900]' : ''
-                      }`}
-                    />
-                  </button>
-                  {openSection === sec.label && (
-                    <div className="mt-3 space-y-2.5 pl-2">
-                      {sec.links.map((l) => (
-                        <Link
-                          key={l.name}
-                          to={l.to}
-                          onClick={() => setDrawerOpen(false)}
-                          className="block text-sm font-medium text-white/75 hover:text-white"
-                        >
-                          {l.name}
-                        </Link>
-                      ))}
+                  {sec.active ? (
+                    <>
+                      <button
+                        onClick={() => setOpenSection(openSection === sec.label ? '' : sec.label)}
+                        className="flex w-full items-center justify-between font-display text-2xl font-bold uppercase text-white hover:text-[#FF6900] cursor-pointer"
+                      >
+                        <span>{sec.label}</span>
+                        <ChevronDown
+                          className={`h-5 w-5 transition-transform duration-200 ${
+                            openSection === sec.label ? 'rotate-180 text-[#FF6900]' : ''
+                          }`}
+                        />
+                      </button>
+                      {openSection === sec.label && (
+                        <div className="mt-3 space-y-2.5 pl-2">
+                          {sec.links.map((l) => (
+                            <Link
+                              key={l.name}
+                              to={l.to}
+                              onClick={() => setDrawerOpen(false)}
+                              className={`block text-sm font-medium transition-colors ${
+                                location.pathname === l.to
+                                  ? 'text-[#FF6900] font-bold'
+                                  : 'text-white/80 hover:text-white'
+                              }`}
+                            >
+                              {l.name}
+                            </Link>
+                          ))}
+                        </div>
+                      )}
+                    </>
+                  ) : (
+                    <div
+                      aria-disabled="true"
+                      className="flex w-full items-center justify-between font-display text-2xl font-bold uppercase text-white/25 cursor-not-allowed select-none"
+                    >
+                      <span>{sec.label}</span>
+                      <span className="border border-white/15 px-2 py-0.5 text-[10px] tracking-widest text-white/35">
+                        SOON
+                      </span>
                     </div>
                   )}
                 </div>
