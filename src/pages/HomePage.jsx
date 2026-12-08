@@ -14,6 +14,7 @@ import { useCart } from '../context/CartContext';
 
 export function HomePage() {
   const [slideIdx, setSlideIdx] = useState(0);
+  const [touchStartX, setTouchStartX] = useState(null);
   const { currency } = useCart();
 
   useEffect(() => {
@@ -23,6 +24,23 @@ export function HomePage() {
     return () => clearInterval(t);
   }, []);
 
+  const handleTouchStart = (e) => {
+    setTouchStartX(e.touches[0].clientX);
+  };
+
+  const handleTouchEnd = (e) => {
+    if (touchStartX === null) return;
+    const diff = touchStartX - e.changedTouches[0].clientX;
+    if (Math.abs(diff) > 40) {
+      if (diff > 0) {
+        setSlideIdx((prev) => (prev + 1) % HERO_SLIDES.length);
+      } else {
+        setSlideIdx((prev) => (prev - 1 + HERO_SLIDES.length) % HERO_SLIDES.length);
+      }
+    }
+    setTouchStartX(null);
+  };
+
   const currentSlide = HERO_SLIDES[slideIdx];
 
   return (
@@ -30,8 +48,12 @@ export function HomePage() {
       <ClubHeader />
 
       <main>
-        {/* 1. Hero Dynamic Slider (aspect 2/3 mobile, 21/9 desktop) */}
-        <section className="relative w-full overflow-hidden bg-black aspect-[2/3] md:aspect-[21/9]">
+        {/* 1. Hero Dynamic Slider (aspect 2/3 mobile, 21/9 desktop, swipeable) */}
+        <section
+          onTouchStart={handleTouchStart}
+          onTouchEnd={handleTouchEnd}
+          className="relative w-full overflow-hidden bg-black aspect-[2/3] md:aspect-[21/9] touch-pan-y"
+        >
           <Link to={currentSlide.link} className="group/hero block h-full w-full relative">
             <img
               key={currentSlide.id}
@@ -42,7 +64,7 @@ export function HomePage() {
               }`}
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent" />
-            <div className="absolute bottom-10 left-4 right-4 lg:bottom-14 lg:left-12 lg:right-12 max-w-[1100px]">
+            <div className="absolute bottom-14 left-4 right-4 lg:bottom-16 lg:left-12 lg:right-12 max-w-[1100px]">
               <div className="mb-2 flex items-center gap-3 font-display text-sm lg:text-base font-bold uppercase tracking-widest text-[#FF6900]">
                 <span>{currentSlide.category}</span>
                 <span className="text-white/40">/</span>
@@ -54,17 +76,26 @@ export function HomePage() {
             </div>
           </Link>
 
-          {/* Bottom slide indicator pills */}
-          <div className="absolute bottom-4 left-4 lg:left-12 z-20 flex items-center gap-2">
+          {/* Bottom slide indicator pills with generous mobile tap target */}
+          <div className="absolute bottom-2 left-4 lg:left-12 z-20 flex items-center gap-1">
             {HERO_SLIDES.map((s, idx) => (
               <button
                 key={s.id}
-                onClick={() => setSlideIdx(idx)}
+                type="button"
+                onClick={(e) => {
+                  e.preventDefault();
+                  e.stopPropagation();
+                  setSlideIdx(idx);
+                }}
                 aria-label={`Slide ${idx + 1}`}
-                className={`h-1.5 transition-all duration-300 cursor-pointer ${
-                  idx === slideIdx ? 'w-10 bg-[#FF6900]' : 'w-4 bg-white/40 hover:bg-white/75'
-                }`}
-              />
+                className="py-3 px-1 cursor-pointer"
+              >
+                <span
+                  className={`block h-1.5 transition-all duration-300 ${
+                    idx === slideIdx ? 'w-10 bg-[#FF6900]' : 'w-5 bg-white/45 hover:bg-white/80'
+                  }`}
+                />
+              </button>
             ))}
           </div>
         </section>
