@@ -57,18 +57,36 @@ export function ClubHeader() {
               <Menu className="h-6 w-6" />
             </button>
             <nav className="hidden lg:flex items-center gap-6">
-              <Link to="/" className="d3-ty-nav hover:text-[#FF6900] transition-colors">
+              <Link
+                to="/"
+                className={`d3-ty-nav transition-colors ${
+                  location.pathname === '/' ? 'text-[#FF6900]' : 'text-white hover:text-[#FF6900]'
+                }`}
+              >
                 LATEST
               </Link>
-              <Link to="/teams/men/squad" className="d3-ty-nav hover:text-[#FF6900] transition-colors">
+              <Link
+                to="/teams/men/squad"
+                className={`d3-ty-nav transition-colors ${
+                  location.pathname.startsWith('/teams') ? 'text-[#FF6900]' : 'text-white hover:text-[#FF6900]'
+                }`}
+              >
                 SQUAD
               </Link>
-              <Link to="/" className="d3-ty-nav hover:text-[#FF6900] transition-colors">
+              <span
+                aria-disabled="true"
+                title="Coming in Phase 1"
+                className="d3-ty-nav text-white/30 cursor-not-allowed select-none"
+              >
                 VIDEO
-              </Link>
-              <Link to="/" className="d3-ty-nav hover:text-[#FF6900] transition-colors">
+              </span>
+              <span
+                aria-disabled="true"
+                title="Coming in Phase 1"
+                className="d3-ty-nav text-white/30 cursor-not-allowed select-none"
+              >
                 THE NEST
-              </Link>
+              </span>
             </nav>
           </div>
 
@@ -79,32 +97,35 @@ export function ClubHeader() {
             </Link>
           </div>
 
-          {/* Right: TICKETS (Orange) + SHOP (White/Outline) + Icons + Lang */}
+          {/* Right: TICKETS (Inactive) + SHOP (Active) + Icons + Lang */}
           <div className="flex items-center justify-end gap-2 lg:gap-4">
-            <Link
-              to="/"
-              className="hidden sm:inline-flex items-center justify-center bg-[#FF6900] border-2 border-[#FF6900] px-4 py-1.5 d3-ty-nav-sm text-white transition-all duration-300 hover:bg-transparent hover:text-[#FF6900]"
+            <span
+              aria-disabled="true"
+              title="Coming in Phase 1"
+              className="hidden sm:inline-flex items-center justify-center bg-[#FF6900]/30 border-2 border-[#FF6900]/30 px-4 py-1.5 d3-ty-nav-sm text-white/45 cursor-not-allowed select-none"
             >
               TICKETS
-            </Link>
+            </span>
             <Link
               to="/shop"
-              className="inline-flex items-center justify-center bg-white border-2 border-white px-3.5 lg:px-4 py-1.5 d3-ty-nav-sm text-black transition-all duration-300 hover:bg-transparent hover:text-white"
+              className="inline-flex items-center justify-center bg-white border-2 border-white px-3.5 lg:px-4 py-1.5 d3-ty-nav-sm text-black transition-all duration-300 hover:bg-[#FF6900] hover:border-[#FF6900] hover:text-white"
             >
               SHOP
             </Link>
-            <button
-              className="hidden md:flex p-1.5 text-white hover:text-[#FF6900] transition-colors cursor-pointer"
-              aria-label="Account"
+            <span
+              aria-disabled="true"
+              className="hidden md:flex p-1.5 text-white/30 cursor-not-allowed"
+              title="Coming in Phase 1"
             >
               <User className="h-5 w-5" />
-            </button>
-            <button
-              className="hidden md:flex p-1.5 text-white hover:text-[#FF6900] transition-colors cursor-pointer"
-              aria-label="Search"
+            </span>
+            <span
+              aria-disabled="true"
+              className="hidden md:flex p-1.5 text-white/30 cursor-not-allowed"
+              title="Coming in Phase 1"
             >
               <Search className="h-5 w-5" />
-            </button>
+            </span>
             <div className="hidden xl:flex items-center gap-1 text-xs font-bold tracking-wider">
               <button
                 onClick={() => setLang('EN')}
