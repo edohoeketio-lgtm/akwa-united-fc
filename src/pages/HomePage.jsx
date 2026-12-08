@@ -199,9 +199,9 @@ export function HomePage() {
         {/* 5. Promo Banner 2: Matchday Hospitality */}
         <section className="relative w-full overflow-hidden bg-black aspect-[2/3] sm:aspect-square lg:aspect-[16/5]">
           <img
-            src="https://images.unsplash.com/photo-1508098682722-e99c43a406b2?auto=format&fit=crop&w=2000&q=85"
+            src="/images/nest-2.jpg"
             alt="Akwa United Fans & Hospitality"
-            className="h-full w-full object-cover"
+            className="h-full w-full object-cover object-[center_72%]"
           />
           <div className="absolute inset-0 bg-black/50" />
           <div className="absolute inset-0 mx-auto flex max-w-[1600px] flex-col justify-center px-6 lg:px-12 text-white">
