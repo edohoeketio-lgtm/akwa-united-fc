@@ -126,8 +126,8 @@ export function ShopHeader() {
               <Link to="/shop" onClick={() => setDrawerOpen(false)} className="block hover:text-[#FF6900]">
                 Training
               </Link>
-              <Link to="/shop" onClick={() => setDrawerOpen(false)} className="block hover:text-[#FF6900]">
-                Headwear &amp; Scarves
+              <Link to="/shop/products/uyo-bandana-cap" onClick={() => setDrawerOpen(false)} className="block hover:text-[#FF6900]">
+                Headwear &amp; Bandanas
               </Link>
               <Link to="/" onClick={() => setDrawerOpen(false)} className="block pt-6 text-base text-white/60 hover:text-white">
                 &larr; Back to Club Website

@@ -295,7 +295,14 @@ export function ShopHomePage() {
             PROMISE CAPSULE COLLECTION
           </h2>
           <div className="grid grid-cols-2 gap-4 lg:grid-cols-4 lg:gap-6">
-            {FEATURED_SHOP_PRODUCTS.slice(0, 4).map((p) => (
+            {[
+              FEATURED_SHOP_PRODUCTS.find((p) => p.slug === 'home-jersey-26-27'),
+              FEATURED_SHOP_PRODUCTS.find((p) => p.slug === 'promise-orange-tumbler'),
+              FEATURED_SHOP_PRODUCTS.find((p) => p.slug === 'uyo-lifestyle-tee'),
+              FEATURED_SHOP_PRODUCTS.find((p) => p.slug === 'uyo-bandana-cap'),
+            ]
+              .filter(Boolean)
+              .map((p) => (
               <Link key={p.id} to={`/shop/products/${p.slug}`} className="group/card block">
                 <div className="relative aspect-[3/4] w-full overflow-hidden bg-[#F2F2F2]">
                   <img
@@ -331,8 +338,8 @@ export function ShopHomePage() {
           <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
             {[
               { title: '26/27 KITS', img: '/images/akwa-home-lookbook.jpg', to: '/shop/products/home-jersey-26-27' },
-              { title: 'LIFESTYLE', img: 'https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=900&q=85', to: '/shop/products/promise-heavy-hoodie' },
-              { title: 'HEADWEAR & SCARVES', img: 'https://images.unsplash.com/photo-1520903920243-00d872a2d1c9?auto=format&fit=crop&w=900&q=85', to: '/shop/products/uyo-knit-scarf' },
+              { title: 'LIFESTYLE', img: '/images/akwa-lifestyle-lookbook.jpg', to: '/shop/products/uyo-lifestyle-tee' },
+              { title: 'HEADWEAR & BANDANAS', img: '/images/akwa-headwear-bandana.jpg', to: '/shop/products/uyo-bandana-cap' },
             ].map((tile) => (
               <Link
                 key={tile.title}
