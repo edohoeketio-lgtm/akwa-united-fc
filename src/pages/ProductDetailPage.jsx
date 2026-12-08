@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
-import { Plus, Minus, Shirt } from 'lucide-react';
+import { Plus, Minus } from 'lucide-react';
 import { ShopHeader } from '../components/ShopHeader';
 import { ShopFooter } from '../components/ShopFooter';
 import { FEATURED_SHOP_PRODUCTS, SQUAD_GROUPS, formatPrice } from '../data/akwaData';
@@ -120,15 +120,6 @@ export function ProductDetailPage() {
                 alt={product.title}
                 className="h-full w-full object-cover"
               />
-              {product.isApparel && (
-                <button
-                  onClick={() => alert('Virtual Fitting Room: Standard athletic fit. Model is 185cm wearing size M.')}
-                  className="absolute left-4 top-4 flex items-center gap-2 bg-black px-3.5 py-2 text-[11px] font-bold uppercase tracking-wider text-white hover:bg-[#FF6900] transition-colors cursor-pointer"
-                >
-                  <Shirt className="h-3.5 w-3.5" />
-                  <span>Virtual Fitting Room</span>
-                </button>
-              )}
             </div>
           </div>
 
