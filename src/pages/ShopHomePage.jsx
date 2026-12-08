@@ -17,8 +17,8 @@ const GIFT_AMOUNTS = [25, 50, 100, 150, 200];
 export function ShopHomePage() {
   const { currency, addItem } = useCart();
 
-  // Interactive Kit Configurator state
-  const kits = FEATURED_SHOP_PRODUCTS.slice(0, 5);
+  // Interactive Kit Configurator state (only actual customizable match kits)
+  const kits = FEATURED_SHOP_PRODUCTS.filter((p) => p.customizable);
   const [selectedKitIdx, setSelectedKitIdx] = useState(0);
   const [version, setVersion] = useState('Match');
   const [sleeve, setSleeve] = useState('Short');
