@@ -363,29 +363,32 @@ export function ProposalPage() {
           </div>
         </section>
 
-        {/* 5. Transparent Investment Options */}
+        {/* 5. Partnership Models (No Hardcoded Pricing) */}
         <section id="investment" className="mx-auto max-w-5xl px-5 py-16">
           <span className="font-display text-xs font-bold uppercase tracking-[0.2em] text-[#FF6900]">
-            04 &middot; INVESTMENT OPTIONS
+            04 &middot; PARTNERSHIP MODELS
           </span>
           <h2 className="d3-ty-h3-uppercase text-white mt-2">
-            SIMPLE, TRANSPARENT STRUCTURE
+            FLEXIBLE, SCALABLE ENGAGEMENT STRUCTURE
           </h2>
+          <p className="mt-2 text-sm text-white/70 max-w-2xl">
+            Every tier is tailored to the club&apos;s exact priorities for the 2026/27 campaign. Commercial terms and final scope will be finalized directly with leadership following review.
+          </p>
 
           {/* Phase 1 One-Time */}
           <div className="mt-8 border-2 border-[#FF6900] bg-[#140A04] p-6">
             <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
               <div>
                 <span className="font-display text-xs font-bold uppercase tracking-widest text-[#FF6900]">
-                  PHASE 1 &middot; MONTH 1 ONE-TIME SETUP
+                  PHASE 1 &middot; MONTH 1 FOUNDATION SETUP
                 </span>
                 <h3 className="font-display text-2xl font-bold uppercase text-white mt-1">
                   Website Rebuild + Merch Store + Visual System + Media Day
                 </h3>
               </div>
-              <p className="font-display text-3xl font-extrabold text-[#FF6900] shrink-0">
-                ₦2,500,000
-              </p>
+              <span className="border border-[#FF6900]/50 px-3 py-1.5 font-display text-xs font-bold uppercase tracking-widest text-[#FF6900] shrink-0 self-start sm:self-center">
+                ONE-TIME PROJECT SCOPE
+              </span>
             </div>
           </div>
 
@@ -400,11 +403,11 @@ export function ProposalPage() {
                   Creative Direction &amp; Advisory
                 </h3>
                 <p className="mt-2 text-sm text-white/70 leading-relaxed">
-                  I lead creative direction, maintain the website &amp; jersey store, set the weekly content calendar, and train/supervise the club&apos;s existing media staff.
+                  I lead creative direction, maintain the website &amp; merch store, set the weekly content calendar, and train/supervise the club&apos;s existing media staff to hit Premier League standards.
                 </p>
               </div>
-              <p className="mt-6 font-display text-3xl font-extrabold text-white">
-                ₦1,000,000 <span className="text-sm font-normal text-white/60">/ month</span>
+              <p className="mt-6 font-display text-sm font-bold uppercase tracking-widest text-white/60">
+                Monthly Retainer &middot; Quoted Upon Alignment
               </p>
             </div>
 
@@ -420,14 +423,14 @@ export function ProposalPage() {
                   Our dedicated crew (Creative Director, Web Dev, Designer, and On-Ground Uyo Shooter/Social Ops) handles everything end-to-end. Zero operational headache for management.
                 </p>
               </div>
-              <p className="mt-6 font-display text-3xl font-extrabold text-white">
-                ₦2,500,000 <span className="text-sm font-normal text-white/60">/ month</span>
+              <p className="mt-6 font-display text-sm font-bold uppercase tracking-widest text-[#FF6900]">
+                Monthly Retainer &middot; Quoted Upon Alignment
               </p>
             </div>
           </div>
 
           <p className="mt-6 text-xs text-white/55">
-            Note: For key away fixtures, 1 dedicated media shooter travels as part of the club&apos;s official team delegation (zero extra travel billing). One private corporate sponsor or 500 diaspora jerseys pays for this entire project for the year.
+            Note: For key away fixtures, 1 dedicated media shooter travels as part of the club&apos;s official team delegation. Commercial revenue from private corporate sponsorships and diaspora merch is structured to make the media department self-sustaining.
           </p>
 
           <div className="mt-10 border-t border-white/15 pt-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
