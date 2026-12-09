@@ -1,9 +1,37 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowUpRight, Play, CheckCircle2, Globe, ShoppingBag, Users, Sparkles } from 'lucide-react';
+import {
+  ArrowUpRight,
+  Play,
+  CheckCircle2,
+  Globe,
+  ShoppingBag,
+  Users,
+  Sparkles,
+  Ticket,
+  X,
+} from 'lucide-react';
 import { AkwaCrest } from '../components/AkwaCrest';
 
+const BEFORE_POSTS = [
+  { src: '/images/proposal/before-1-halftime.jpg', label: 'Current Half-Time Graphic' },
+  { src: '/images/proposal/before-2-matchday2.jpg', label: 'Current Matchday Flyer' },
+  { src: '/images/proposal/before-3-matchday.jpg', label: 'Current Matchday Promo' },
+];
+
+const AFTER_POSTS = [
+  { src: '/images/proposal/after-1-matchday-bw.jpg', label: 'Match Day Editorial (B&W)' },
+  { src: '/images/proposal/after-2-lineup-cover.jpg', label: 'Line-Up Motion Cover' },
+  { src: '/images/proposal/after-3-starting-xi.jpg', label: 'Starting XI Pitch Sheet' },
+  { src: '/images/proposal/after-4-fulltime.jpg', label: 'Full-Time Result (1-0)' },
+  { src: '/images/proposal/after-5-prematch-stats.jpg', label: 'Pre-Match Statistics' },
+  { src: '/images/proposal/after-6-matchday-net.jpg', label: 'Match Day (Sponsor Lockup)' },
+  { src: '/images/proposal/after-7-next-match.jpg', label: 'Next Match Fixture Card' },
+];
+
 export function ProposalPage() {
+  const [lightboxImg, setLightboxImg] = useState(null);
+
   return (
     <div className="min-h-screen bg-black text-white selection:bg-[#FF6900] selection:text-white">
       {/* Top Confidential Pitch Header */}
@@ -62,16 +90,16 @@ export function ProposalPage() {
                 <ArrowUpRight className="h-5 w-5" />
               </Link>
               <a
-                href="#investment"
+                href="#before-after"
                 className="inline-flex items-center gap-2 border-2 border-white/40 px-6 py-3.5 font-display text-base font-bold uppercase tracking-wider text-white hover:border-white transition-all"
               >
-                <span>VIEW DELIVERABLES &amp; PRICING</span>
+                <span>SEE BEFORE &amp; AFTER</span>
               </a>
             </div>
           </div>
         </section>
 
-        {/* 2. Live Interactive Preview Links */}
+        {/* 2. Live Interactive Website Prototype */}
         <section className="mx-auto max-w-5xl px-5 py-16 border-b border-white/15">
           <div className="mb-8">
             <span className="font-display text-xs font-bold uppercase tracking-[0.2em] text-[#FF6900]">
@@ -81,25 +109,32 @@ export function ProposalPage() {
               DON&apos;T JUST READ ABOUT IT. TAP THROUGH IT ON YOUR PHONE.
             </h2>
             <p className="mt-2 text-sm text-white/70 max-w-2xl">
-              We built four live, mobile-ready pages to show what Akwa United looks like when our digital presence finally matches the standard of the Nest of Champions.
+              We built a live, mobile-ready club platform to show what Akwa United looks like when our digital presence finally matches the standard of the Nest of Champions.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {[
               {
                 title: 'Club Homepage',
-                desc: 'Editorial hero slider, Nest of Champions showcase, latest news, and video hub.',
+                desc: 'Swipeable hero slider, Nest of Champions showcase, latest news & videos.',
                 to: '/',
                 icon: Globe,
                 img: '/images/akwa-home-hero.jpg',
               },
               {
-                title: "Men's First Team Squad",
-                desc: 'Premier League-grade squad roster ready for our Season Media Day portraits.',
+                title: "Men's Squad & Standings",
+                desc: 'Full roster, NNL schedule, interactive standings table & Season 25/26 archive.',
                 to: '/teams/men/squad',
                 icon: Users,
                 img: '/images/akwa-squad-huddle.jpg',
+              },
+              {
+                title: 'Matchday Tickets',
+                desc: 'Christmas 2-Match Pack, home fixtures & Nest of Champions sector booking.',
+                to: '/tickets',
+                icon: Ticket,
+                img: '/images/nest-3.jpg',
               },
               {
                 title: 'Official Online Store',
@@ -109,11 +144,18 @@ export function ProposalPage() {
                 img: '/images/akwa-home-lookbook.jpg',
               },
               {
-                title: '26/27 Match Home Jersey',
-                desc: 'Full product experience with free player printing, size chart & cart.',
-                to: '/shop/products/home-jersey-26-27',
+                title: 'Promise Capsule Merch',
+                desc: 'Nike/Venezia-grade tees, totes, Uyo bandanas & 40oz orange tumbler.',
+                to: '/shop/products/uyo-lifestyle-tee',
                 icon: Sparkles,
-                img: '/images/akwa-away-lookbook.jpg',
+                img: '/images/akwa-lifestyle-lookbook.jpg',
+              },
+              {
+                title: '40oz Orange Tumbler',
+                desc: 'Debossed Nest diamond pattern & monochrome Akwa United crest.',
+                to: '/shop/products/promise-orange-tumbler',
+                icon: Sparkles,
+                img: '/images/akwa-orange-tumbler.jpg',
               },
             ].map((card) => {
               const Icon = card.icon;
@@ -123,14 +165,14 @@ export function ProposalPage() {
                   to={card.to}
                   className="group relative overflow-hidden border border-white/15 bg-[#0D0D0D] hover:border-[#FF6900] transition-colors"
                 >
-                  <div className="aspect-[16/9] w-full overflow-hidden bg-black">
+                  <div className="aspect-[16/10] w-full overflow-hidden bg-black">
                     <img
                       src={card.img}
                       alt={card.title}
-                      className="h-full w-full object-cover opacity-75 transition-transform duration-2000 ease-power-4 group-hover:scale-110"
+                      className="h-full w-full object-cover opacity-80 transition-transform duration-2000 ease-power-4 group-hover:scale-110"
                     />
                   </div>
-                  <div className="p-5">
+                  <div className="p-4">
                     <div className="flex items-center justify-between">
                       <div className="flex items-center gap-2 text-[#FF6900]">
                         <Icon className="h-4 w-4" />
@@ -138,9 +180,9 @@ export function ProposalPage() {
                           {card.title}
                         </span>
                       </div>
-                      <ArrowUpRight className="h-5 w-5 text-white/50 group-hover:text-[#FF6900] transition-colors" />
+                      <ArrowUpRight className="h-4 w-4 text-white/50 group-hover:text-[#FF6900] transition-colors" />
                     </div>
-                    <p className="mt-2 text-xs sm:text-sm text-white/70">{card.desc}</p>
+                    <p className="mt-1.5 text-xs text-white/70">{card.desc}</p>
                   </div>
                 </Link>
               );
@@ -148,54 +190,127 @@ export function ProposalPage() {
           </div>
         </section>
 
-        {/* 3. Concept Reel & Before/After Showcase */}
-        <section className="mx-auto max-w-5xl px-5 py-16 border-b border-white/15">
+        {/* 3. BEFORE & AFTER: Visual Transformation Showcase */}
+        <section id="before-after" className="mx-auto max-w-5xl px-5 py-16 border-b border-white/15">
           <span className="font-display text-xs font-bold uppercase tracking-[0.2em] text-[#FF6900]">
-            02 &middot; VISUAL DIRECTION &amp; STORYTELLING
+            02 &middot; BEFORE &amp; AFTER MEDIA TRANSFORMATION
           </span>
           <h2 className="d3-ty-h3-uppercase text-white mt-2">
-            PREMIER LEAGUE STANDARDS ARE NOT EXPENSIVE.
+            THE CONTRAST SPEAKS FOR ITSELF.
           </h2>
           <p className="mt-3 text-sm sm:text-base text-white/75 max-w-3xl leading-relaxed">
-            You do not need a Manchester United or Everton budget to look world-class. Looking elite comes down to having competent, disciplined creatives running a clean visual system every week.
+            Premier League standards are not expensive. They simply come down to competent, disciplined creatives running a cohesive visual system every week. Tap any graphic below to view full-screen.
           </p>
 
-          <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2">
-            {/* 45-Sec Concept Reel Card */}
-            <div className="relative overflow-hidden border border-white/15 bg-[#0D0D0D] p-6 flex flex-col justify-between min-h-[240px]">
-              <div>
-                <div className="inline-flex items-center gap-2 bg-[#FF6900]/15 border border-[#FF6900]/40 px-3 py-1 text-xs font-bold uppercase text-[#FF6900] mb-4">
-                  <Play className="h-3.5 w-3.5 fill-[#FF6900]" />
-                  <span>45-Second Concept Reel</span>
-                </div>
-                <h3 className="font-display text-2xl font-bold uppercase text-white">
-                  &ldquo;THE PROMISE, REBUILT&rdquo;
-                </h3>
-                <p className="mt-2 text-sm text-white/70">
-                  Short, high-emotion vertical film pairing floodlit Nest of Champions visuals, 2021 NPFL title heritage, and Uyo matchday energy.
-                </p>
-              </div>
-              <p className="mt-6 text-xs uppercase tracking-widest text-white/45">
-                Concept edit ready for in-person / WhatsApp screening
-              </p>
+          {/* BEFORE ROW */}
+          <div className="mt-10">
+            <div className="mb-4 flex items-center gap-3">
+              <span className="bg-white/10 border border-white/20 px-3 py-1 font-display text-xs font-bold uppercase tracking-widest text-white/70">
+                BEFORE &middot; CURRENT CLUB OUTPUT
+              </span>
+              <span className="text-xs text-white/45">Inconsistent flyers &amp; dated layouts</span>
+            </div>
+            <div className="grid grid-cols-3 gap-3 sm:gap-4">
+              {BEFORE_POSTS.map((item) => (
+                <button
+                  key={item.src}
+                  type="button"
+                  onClick={() => setLightboxImg(item)}
+                  className="group relative overflow-hidden border border-white/15 bg-[#111] text-left cursor-pointer"
+                >
+                  <div className="aspect-[4/5] w-full overflow-hidden">
+                    <img
+                      src={item.src}
+                      alt={item.label}
+                      className="h-full w-full object-cover opacity-80 grayscale-[20%] transition-transform duration-500 group-hover:scale-105"
+                    />
+                  </div>
+                  <p className="px-2.5 py-2 text-[10px] sm:text-xs text-white/60 truncate">
+                    {item.label}
+                  </p>
+                </button>
+              ))}
+            </div>
+          </div>
+
+          {/* AFTER GALLERY */}
+          <div className="mt-12">
+            <div className="mb-4 flex items-center gap-3">
+              <span className="bg-[#FF6900] px-3 py-1 font-display text-xs font-bold uppercase tracking-widest text-white">
+                AFTER &middot; THE NEW AKWA UNITED STANDARD
+              </span>
+              <span className="text-xs text-white/70">Editorial typography, monochrome crests &amp; clean sponsor integration</span>
+            </div>
+            <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 sm:gap-4">
+              {AFTER_POSTS.map((item) => (
+                <button
+                  key={item.src}
+                  type="button"
+                  onClick={() => setLightboxImg(item)}
+                  className="group relative overflow-hidden border border-white/20 bg-[#0D0D0D] text-left hover:border-[#FF6900] transition-colors cursor-pointer"
+                >
+                  <div className="aspect-[4/5] w-full overflow-hidden">
+                    <img
+                      src={item.src}
+                      alt={item.label}
+                      className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                    />
+                  </div>
+                  <p className="px-3 py-2 font-display text-xs sm:text-sm font-bold uppercase tracking-wide text-white truncate">
+                    {item.label}
+                  </p>
+                </button>
+              ))}
+            </div>
+          </div>
+
+          {/* PLAYABLE MOTION REELS */}
+          <div className="mt-12">
+            <div className="mb-4 flex items-center gap-2">
+              <Play className="h-4 w-4 fill-[#FF6900] text-[#FF6900]" />
+              <span className="font-display text-sm font-bold uppercase tracking-widest text-[#FF6900]">
+                MATCHDAY MOTION REELS (TAP TO PLAY)
+              </span>
             </div>
 
-            {/* Before & After Matchday System Card */}
-            <div className="relative overflow-hidden border border-white/15 bg-[#0D0D0D] p-6 flex flex-col justify-between min-h-[240px]">
-              <div>
-                <div className="inline-flex items-center gap-2 bg-white/10 border border-white/20 px-3 py-1 text-xs font-bold uppercase text-white mb-4">
-                  <span>Before &amp; After System</span>
+            <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+              <div className="overflow-hidden border border-white/20 bg-[#0D0D0D]">
+                <video
+                  src="/videos/starting-xi.mp4"
+                  poster="/images/proposal/after-3-starting-xi.jpg"
+                  controls
+                  playsInline
+                  preload="metadata"
+                  className="aspect-[4/5] w-full bg-black object-cover"
+                />
+                <div className="p-4">
+                  <h3 className="font-display text-xl font-bold uppercase text-white">
+                    Starting XI Motion Reveal
+                  </h3>
+                  <p className="mt-1 text-xs text-white/65">
+                    Animated lineup reveal built for Instagram Reels, TikTok &amp; X on every matchday.
+                  </p>
                 </div>
-                <h3 className="font-display text-2xl font-bold uppercase text-white">
-                  LOCKED MATCHDAY GRAPHICS
-                </h3>
-                <p className="mt-2 text-sm text-white/70">
-                  Clean, sharp Orange/White/Black templates for Starting XI, Goals, Half-Time, Full-Time, and Player Spotlights posted within minutes of every whistle.
-                </p>
               </div>
-              <p className="mt-6 text-xs uppercase tracking-widest text-white/45">
-                Replaces inconsistent flyers with instant club authority
-              </p>
+
+              <div className="overflow-hidden border border-white/20 bg-[#0D0D0D]">
+                <video
+                  src="/videos/prematch-stats.mp4"
+                  poster="/images/proposal/after-5-prematch-stats.jpg"
+                  controls
+                  playsInline
+                  preload="metadata"
+                  className="aspect-[4/5] w-full bg-black object-cover"
+                />
+                <div className="p-4">
+                  <h3 className="font-display text-xl font-bold uppercase text-white">
+                    Pre-Match Statistics Motion Graphic
+                  </h3>
+                  <p className="mt-1 text-xs text-white/65">
+                    Dynamic form &amp; stats breakdown raising pre-match hype and sponsor visibility.
+                  </p>
+                </div>
+              </div>
             </div>
           </div>
         </section>
@@ -212,9 +327,9 @@ export function ProposalPage() {
           <div className="mt-8 space-y-4">
             {[
               {
-                title: '1. Complete Website Rebuild & Online Jersey Store',
+                title: '1. Complete Website Rebuild, Tickets Hub & Online Merch Store',
                 value:
-                  'Replaces the outdated site with a fast, mobile-first flagship. Opens direct jersey revenue from Akwa Ibom fans in Lagos, Abuja, London, and Houston.',
+                  'Replaces the outdated site with a fast, mobile-first flagship. Opens direct jersey & lifestyle merch revenue from Akwa Ibom fans in Uyo, Lagos, Abuja, London, and Houston.',
               },
               {
                 title: '2. Official Season Media Day at the Nest of Champions',
@@ -224,7 +339,7 @@ export function ProposalPage() {
               {
                 title: '3. Disciplined Weekly & Matchday Media Machine',
                 value:
-                  'Monday photo carousels (players reshare), mid-week training clips & Player Spotlights, Friday match hype, and fast live matchday graphics + short pitchside/tunnel clips.',
+                  'Monday photo carousels (players reshare), mid-week training clips & Player Spotlights, Friday match hype, and fast live matchday graphics + motion reels.',
               },
               {
                 title: '4. Sponsor Packaging & Monthly Chairman Report',
@@ -265,7 +380,7 @@ export function ProposalPage() {
                   PHASE 1 &middot; MONTH 1 ONE-TIME SETUP
                 </span>
                 <h3 className="font-display text-2xl font-bold uppercase text-white mt-1">
-                  Website Rebuild + Jersey Store + Visual System + Media Day
+                  Website Rebuild + Merch Store + Visual System + Media Day
                 </h3>
               </div>
               <p className="font-display text-3xl font-extrabold text-[#FF6900] shrink-0">
@@ -339,6 +454,32 @@ export function ProposalPage() {
           </div>
         </section>
       </main>
+
+      {/* Tap-to-Zoom Full-Screen Lightbox */}
+      {lightboxImg && (
+        <div
+          className="fixed inset-0 z-[100] flex items-center justify-center bg-black/90 p-4 backdrop-blur-sm"
+          onClick={() => setLightboxImg(null)}
+        >
+          <button
+            onClick={() => setLightboxImg(null)}
+            className="absolute right-5 top-5 p-2 text-white hover:text-[#FF6900] cursor-pointer"
+            aria-label="Close preview"
+          >
+            <X className="h-7 w-7" />
+          </button>
+          <div className="max-h-[90vh] max-w-2xl" onClick={(e) => e.stopPropagation()}>
+            <img
+              src={lightboxImg.src}
+              alt={lightboxImg.label}
+              className="max-h-[82vh] w-auto object-contain mx-auto border border-white/20"
+            />
+            <p className="mt-3 text-center font-display text-base font-bold uppercase tracking-wider text-white">
+              {lightboxImg.label}
+            </p>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
