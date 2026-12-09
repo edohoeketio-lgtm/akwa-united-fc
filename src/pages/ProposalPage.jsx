@@ -50,9 +50,13 @@ export function ProposalPage() {
           </div>
           <Link
             to="/"
-            className="inline-flex items-center gap-1.5 bg-[#FF6900] px-4 py-2 font-display text-xs sm:text-sm font-bold uppercase tracking-wider text-white hover:bg-[#e05a00] transition-colors"
+            className="au-glow-btn inline-flex items-center gap-2 bg-[#FF6900] px-4 py-2 font-display text-xs sm:text-sm font-bold uppercase tracking-wider text-white hover:bg-[#e05a00] transition-colors"
           >
-            <span>LIVE SITE</span>
+            <span className="relative flex h-2 w-2">
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-white opacity-75" />
+              <span className="relative inline-flex rounded-full h-2 w-2 bg-white" />
+            </span>
+            <span>OPEN LIVE SITE</span>
             <ArrowUpRight className="h-4 w-4" />
           </Link>
         </div>
@@ -84,9 +88,13 @@ export function ProposalPage() {
             <div className="mt-8 flex flex-wrap gap-3">
               <Link
                 to="/"
-                className="inline-flex items-center gap-2 bg-[#FF6900] border-2 border-[#FF6900] px-6 py-3.5 font-display text-base font-bold uppercase tracking-wider text-white hover:bg-transparent hover:text-[#FF6900] transition-all"
+                className="au-glow-btn inline-flex items-center gap-2.5 bg-[#FF6900] border-2 border-[#FF6900] px-6 py-3.5 font-display text-base font-bold uppercase tracking-wider text-white hover:bg-transparent hover:text-[#FF6900] transition-all"
               >
-                <span>EXPERIENCE THE NEW WEBSITE</span>
+                <span className="relative flex h-2.5 w-2.5">
+                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-white opacity-80" />
+                  <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-white" />
+                </span>
+                <span>TAP TO EXPERIENCE THE NEW WEBSITE</span>
                 <ArrowUpRight className="h-5 w-5" />
               </Link>
               <a
@@ -163,14 +171,21 @@ export function ProposalPage() {
                 <Link
                   key={card.title}
                   to={card.to}
-                  className="group relative overflow-hidden border border-white/15 bg-[#0D0D0D] hover:border-[#FF6900] transition-colors"
+                  className="group relative overflow-hidden border border-[#FF6900]/45 bg-[#0D0D0D] hover:border-[#FF6900] transition-all shadow-[0_0_20px_rgba(255,105,0,0.08)]"
                 >
-                  <div className="aspect-[16/10] w-full overflow-hidden bg-black">
+                  <div className="relative aspect-[16/10] w-full overflow-hidden bg-black">
                     <img
                       src={card.img}
                       alt={card.title}
                       className="h-full w-full object-cover opacity-80 transition-transform duration-2000 ease-power-4 group-hover:scale-110"
                     />
+                    <span className="absolute right-3 top-3 inline-flex items-center gap-1.5 bg-black/85 border border-[#FF6900]/70 px-2.5 py-1 font-display text-[11px] font-bold uppercase tracking-wider text-[#FF6900] shadow-[0_0_12px_rgba(255,105,0,0.45)]">
+                      <span className="relative flex h-2 w-2">
+                        <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#FF6900] opacity-75" />
+                        <span className="relative inline-flex rounded-full h-2 w-2 bg-[#FF6900]" />
+                      </span>
+                      <span>TAP TO VIEW</span>
+                    </span>
                   </div>
                   <div className="p-4">
                     <div className="flex items-center justify-between">
@@ -180,7 +195,7 @@ export function ProposalPage() {
                           {card.title}
                         </span>
                       </div>
-                      <ArrowUpRight className="h-4 w-4 text-white/50 group-hover:text-[#FF6900] transition-colors" />
+                      <ArrowUpRight className="h-5 w-5 text-[#FF6900] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                     </div>
                     <p className="mt-1.5 text-xs text-white/70">{card.desc}</p>
                   </div>
