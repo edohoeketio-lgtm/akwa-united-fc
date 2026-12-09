@@ -22,8 +22,12 @@ export function ClubHeader() {
     },
     {
       label: 'TICKETS',
-      active: false,
-      links: [],
+      active: true,
+      links: [
+        { name: 'Nest of Champions Matchdays', to: '/tickets' },
+        { name: 'Christmas 2-Match Pack', to: '/tickets' },
+        { name: 'VIP Box & Hospitality', to: '/tickets' },
+      ],
     },
     {
       label: 'CLUB',
@@ -91,15 +95,14 @@ export function ClubHeader() {
             </Link>
           </div>
 
-          {/* Right: TICKETS (Inactive) + SHOP (Active) + Icons + Lang */}
+          {/* Right: TICKETS (Active) + SHOP (Active) + Icons + Lang */}
           <div className="flex items-center justify-end gap-2 lg:gap-4">
-            <span
-              aria-disabled="true"
-              title="Coming in Phase 1"
-              className="hidden sm:inline-flex items-center justify-center bg-[#FF6900]/30 border-2 border-[#FF6900]/30 px-4 py-1.5 d3-ty-nav-sm text-white/45 cursor-not-allowed select-none"
+            <Link
+              to="/tickets"
+              className="hidden sm:inline-flex items-center justify-center bg-[#FF6900] border-2 border-[#FF6900] px-4 py-1.5 d3-ty-nav-sm text-white transition-all duration-300 hover:bg-transparent hover:text-[#FF6900]"
             >
               TICKETS
-            </span>
+            </Link>
             <Link
               to="/shop"
               className="inline-flex items-center justify-center bg-white border-2 border-white px-3.5 lg:px-4 py-1.5 d3-ty-nav-sm text-black transition-all duration-300 hover:bg-[#FF6900] hover:border-[#FF6900] hover:text-white"

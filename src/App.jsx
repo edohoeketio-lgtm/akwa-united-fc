@@ -9,6 +9,7 @@ import { Season2025Page } from './pages/Season2025Page';
 import { ShopHomePage } from './pages/ShopHomePage';
 import { ProductDetailPage } from './pages/ProductDetailPage';
 import { ProposalPage } from './pages/ProposalPage';
+import { TicketsPage } from './pages/TicketsPage';
 
 export default function App() {
   return (
@@ -17,6 +18,7 @@ export default function App() {
         <Routes>
           <Route path="/" element={<HomePage />} />
           <Route path="/proposal" element={<ProposalPage />} />
+          <Route path="/tickets" element={<TicketsPage />} />
           <Route path="/teams/men/squad" element={<SquadPage />} />
           <Route path="/teams/men/schedule" element={<SchedulePage />} />
           <Route path="/teams/men/standing" element={<StandingsPage />} />
